@@ -1,0 +1,62 @@
+<div class="profile-container">
+
+  <!-- Patient Basic Info -->
+  <div class="profile-header">
+    <div class="avatar">
+      <i class="fas fa-user-injured"></i>
+    </div>
+
+    <div class="info">
+      <h2>{{ patient.name }}</h2>
+      <p>ID: {{ patient.id }}</p>
+      <span>{{ patient.gender }} | {{ patient.age }} Years</span>
+    </div>
+  </div>
+
+  <!-- Patient Details -->
+  <div class="card">
+    <h3><i class="fas fa-id-card"></i> Patient Information</h3>
+    <div class="grid">
+      <p><strong>Blood Group:</strong> {{ patient.bloodGroup }}</p>
+      <p><strong>Phone:</strong> {{ patient.phone }}</p>
+      <p><strong>Email:</strong> {{ patient.email }}</p>
+      <p><strong>Address:</strong> {{ patient.address }}</p>
+      <p><strong>Emergency Contact:</strong> {{ patient.emergencyContact }}</p>
+    </div>
+  </div>
+
+  <!-- Present Medical Record -->
+  <div class="card highlight">
+    <h3><i class="fas fa-notes-medical"></i> Current Medical Record</h3>
+    <p><strong>Doctor:</strong> {{ presentRecord.doctor }}</p>
+    <p><strong>Department:</strong> {{ presentRecord.department }}</p>
+    <p><strong>Diagnosis:</strong> {{ presentRecord.diagnosis }}</p>
+    <p><strong>Prescription:</strong> {{ presentRecord.prescription }}</p>
+    <p><strong>Next Visit:</strong> {{ presentRecord.nextVisit }}</p>
+  </div>
+
+  <!-- Past Medical History -->
+  <div class="card">
+    <h3><i class="fas fa-history"></i> Past Medical History</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Doctor</th>
+          <th>Diagnosis</th>
+          <th>Prescription</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of pastRecords">
+          <td>{{ record.date }}</td>
+          <td>{{ record.doctor }}</td>
+          <td>{{ record.diagnosis }}</td>
+          <td>{{ record.prescription }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

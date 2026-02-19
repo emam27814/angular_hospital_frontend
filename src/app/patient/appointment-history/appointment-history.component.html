@@ -1,0 +1,53 @@
+<div class="history-container">
+
+  <!-- Patient Summary -->
+  <div class="patient-header">
+    <h2><i class="fas fa-file-medical"></i> Medical History</h2>
+    <p>
+      <strong>{{ patient.name }}</strong>
+      | ID: {{ patient.id }}
+      | {{ patient.gender }}, {{ patient.age }} Years
+      | Blood Group: {{ patient.bloodGroup }}
+    </p>
+  </div>
+
+  <!-- Medical History Table -->
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Doctor</th>
+          <th>Department</th>
+          <th>Diagnosis</th>
+          <th>Treatment</th>
+          <th>Prescription</th>
+          <th>Report Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let history of medicalHistory">
+          <td>{{ history.date }}</td>
+          <td>{{ history.doctor }}</td>
+          <td>{{ history.department }}</td>
+          <td>{{ history.diagnosis }}</td>
+          <td>{{ history.treatment }}</td>
+          <td>{{ history.prescription }}</td>
+          <td>
+            <span
+              class="status"
+              [ngClass]="history.reportStatus === 'Completed' ? 'done' : 'pending'">
+              {{ history.reportStatus }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="medicalHistory.length === 0" class="empty">
+      No medical history found
+    </div>
+  </div>
+
+</div>

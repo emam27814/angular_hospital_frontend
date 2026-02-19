@@ -1,0 +1,94 @@
+<div class="doctor-profile-container">
+  <h2>Our Doctors</h2>
+
+  <!-- Add Doctor Button -->
+  <button class="add-btn" (click)="openAddForm()">Add Doctor</button>
+
+  <!-- Doctor List Grid -->
+  <div class="doctor-grid">
+    <div class="doctor-card" *ngFor="let d of doctors; let i = index">
+      <img [src]="d.photo || 'https://via.placeholder.com/150'" alt="Doctor Photo" class="doctor-img" />
+
+      <h3>{{ d.fullName }}</h3>
+      <p class="specialization">{{ d.specialization }}</p>
+
+      <div class="details">
+        <p><strong>Qualification:</strong> {{ d.qualification }}</p>
+        <p><strong>Exp:</strong> {{ d.experienceYears }} years</p>
+        <p><strong>Fee:</strong> ${{ d.consultationFee }}</p>
+        <p><strong>Status:</strong> <span [style.color]="d.availabilityStatus === 'AVAILABLE' ? 'green' : 'red'">{{
+            d.availabilityStatus }}</span></p>
+        <p><strong>Phone:</strong> {{ d.phone }}</p>
+      </div>
+
+      <div class="actions">
+        <button class="edit-btn" (click)="openEditForm(d)">Edit</button>
+        <button class="delete-btn" (click)="deleteDoctor(d.id)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Form -->
+  <div class="modal" *ngIf="showForm">
+    <div class="modal-content large-modal">
+      <h3>{{ editingDoctorId === null ? 'Add New Doctor' : 'Edit Doctor' }}</h3>
+
+      <div class="form-grid">
+        <!-- Column 1 -->
+        <div class="form-col">
+          <label>Full Name * (Max 100)</label>
+          <input type="text" [(ngModel)]="formData.fullName" maxlength="100">
+
+          <label>Email * (Max 100)</label>
+          <input type="email" [(ngModel)]="formData.email" maxlength="100">
+
+          <label>Phone (Max 20)</label>
+          <input type="text" [(ngModel)]="formData.phone" maxlength="20">
+
+          <label>Specialization * (Max 100)</label>
+          <input type="text" [(ngModel)]="formData.specialization" maxlength="100">
+
+          <label>Qualification / Degree (Max 100)</label>
+          <input type="text" [(ngModel)]="formData.qualification" maxlength="100">
+
+          <label>Experience (Years)</label>
+          <input type="number" [(ngModel)]="formData.experienceYears">
+        </div>
+
+        <!-- Column 2 -->
+        <div class="form-col">
+          <label>License Number * (Max 50)</label>
+          <input type="text" [(ngModel)]="formData.licenseNumber" maxlength="50">
+
+          <label>Registration Number (Max 100)</label>
+          <input type="text" [(ngModel)]="formData.registrationNumber" maxlength="100">
+
+          <label>Consultation Fee</label>
+          <input type="number" [(ngModel)]="formData.consultationFee">
+
+          <label>Availability Status</label>
+          <select [(ngModel)]="formData.availabilityStatus">
+            <option value="AVAILABLE">Available</option>
+            <option value="BUSY">Busy</option>
+            <option value="ON_LEAVE">On Leave</option>
+          </select>
+
+          <label>Shift Timing (Max 100)</label>
+          <input type="text" [(ngModel)]="formData.shiftTiming" maxlength="100" placeholder="e.g. 9 AM - 5 PM">
+
+          <label>Photo URL (Max 500)</label>
+          <input type="text" [(ngModel)]="formData.photo" maxlength="500" placeholder="https://...">
+        </div>
+      </div>
+
+      <label>Bio</label>
+      <textarea [(ngModel)]="formData.bio" rows="3"></textarea>
+
+      <div class="modal-actions">
+        <button class="save-btn" (click)="saveDoctor()">Save</button>
+        <button class="close-btn" (click)="closeForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>

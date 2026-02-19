@@ -1,0 +1,169 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+  <div class="container-fluid">
+
+    <!-- Brand Logo -->
+    <a class="navbar-brand d-flex align-items-center fw-bold" routerLink="/">
+      <i class="fas fa-heartbeat fa-lg me-2"></i>
+      <span>MediCare</span>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler" type="button" (click)="toggleMobileMenu()" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" [class.show]="isMobileMenuOpen" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <!-- Admin Section - All items shown -->
+        <ng-container *ngIf="isAdmin()">
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/admin/dashboard">
+              <i class="fas fa-tachometer-alt me-1"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/doctor/list">
+              <i class="fas fa-user-md me-1"></i>
+              <span>Doctors</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/admin/patients">
+              <i class="fas fa-user-injured me-1"></i>
+              <span>Patients</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/admin/appointments">
+              <i class="fas fa-calendar-check me-1"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/admin/departments">
+              <i class="fas fa-hospital me-1"></i>
+              <span>Departments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/roles">
+              <i class="fas fa-user-tag me-1"></i>
+              <span>Role</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Doctor Section - All items shown -->
+        <ng-container *ngIf="isDoctor()">
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="doctor/patients">
+              <i class="fas fa-user-injured me-1"></i>
+              <span>My Patients</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/doctorappointment">
+              <i class="fas fa-calendar-check me-1"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Patient Section - All items shown -->
+        <ng-container *ngIf="isPatient()">
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/patient/profile">
+              <i class="fas fa-id-card me-1"></i>
+              <span>My Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/patient/history">
+              <i class="fas fa-history me-1"></i>
+              <span>Medical History</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/patientappointment">
+              <i class="fas fa-calendar-check me-1"></i>
+              <span>My Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/patientprescription">
+              <i class="fas fa-prescription me-1"></i>
+              <span>Prescriptions</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Common Links (visible to all logged-in users) -->
+        <ng-container *ngIf="isLoggedIn">
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/notification">
+              <i class="fas fa-bell me-1"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/help1">
+              <i class="fas fa-question-circle me-1"></i>
+              <span>Help</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Login/Register (Not Logged In) -->
+        <ng-container *ngIf="!isLoggedIn">
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" routerLink="/auth/login">
+              <i class="fas fa-sign-in-alt me-1"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center btn btn-outline-light ms-lg-2" routerLink="/auth/register">
+              <i class="fas fa-user-plus me-1"></i>
+              <span>Register</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- User Profile Dropdown (only dropdown remaining) -->
+        <li *ngIf="isLoggedIn" class="nav-item dropdown" (mouseenter)="openDropdown('userMenu')"
+          (mouseleave)="closeDropdown('userMenu')">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" (click)="toggleDropdown('userMenu')"
+            role="button" [class.show]="activeDropdown === 'userMenu'">
+            <i class="fas fa-user-circle me-1"></i>
+            <span>Account</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" [class.show]="activeDropdown === 'userMenu'">
+            <li>
+              <a class="dropdown-item d-flex align-items-center" routerLink="/profile">
+                <i class="fas fa-user me-2"></i>My Profile
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" routerLink="/settings">
+                <i class="fas fa-cog me-2"></i>Settings
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center text-danger" (click)="logout()">
+                <i class="fas fa-sign-out-alt me-2"></i>Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

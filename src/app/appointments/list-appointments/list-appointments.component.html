@@ -1,0 +1,52 @@
+<div class="appointment-container">
+
+  <div class="header">
+    <h2>Appointment List</h2>
+
+    <div class="actions">
+      <input 
+        type="text" 
+        placeholder="Search by patient or doctor..."
+        [(ngModel)]="searchText"
+        class="search-box"
+      />
+
+      <select [(ngModel)]="statusFilter" class="filter-box">
+        <option value="">All Status</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="pending">Pending</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+  </div>
+
+  <table class="appointments-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Department</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let a of filteredAppointments(); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ a.patient }}</td>
+        <td>{{ a.doctor }}</td>
+        <td>{{ a.department }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>
+          <span class="status" [ngClass]="a.status">{{ a.status | titlecase }}</span>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

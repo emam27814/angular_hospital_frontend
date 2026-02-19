@@ -1,0 +1,80 @@
+.page-container {
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 25px;
+}
+
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.doctor-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+}
+
+.doctor-image {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 4px solid #edf2f7;
+  object-fit: cover;
+}
+
+.specialty {
+  color: #3182ce;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.availability-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.availability-table th,
+.availability-table td {
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.availability-table th {
+  background: #edf2f7;
+  font-weight: 600;
+}
+
+.book-btn {
+  width: 100%;
+  background: #3182ce;
+  border: none;
+  padding: 10px 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.book-btn:hover {
+  background: #2b6cb0;
+}

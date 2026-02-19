@@ -1,0 +1,75 @@
+.history-container {
+  padding: 25px;
+  background: #f4f7fb;
+  min-height: 100vh;
+}
+
+.patient-header {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  h2 {
+    margin: 0 0 5px;
+    color: #2c3e50;
+
+    i {
+      margin-right: 8px;
+      color: #007bff;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: #555;
+  }
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: 600;
+  }
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+
+  &.done {
+    background: #e6fff0;
+    color: #28a745;
+  }
+
+  &.pending {
+    background: #fff4e5;
+    color: #ff9800;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+}

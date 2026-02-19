@@ -1,0 +1,441 @@
+<!-- dashboard.component.html -->
+<div class="doctor-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1 class="h3 mb-2">Doctor Dashboard</h1>
+        <p class="text-muted mb-0">Welcome back, Dr. {{ currentDoctor.name.split(' ')[1] }}!</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary">
+          <i class="fas fa-calendar-plus me-2"></i>New Appointment
+        </button>
+        <button class="btn btn-primary">
+          <i class="fas fa-prescription me-2"></i>Write Prescription
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Current Doctor Profile -->
+  <div *ngIf="activeTab === 'overview'">
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+      <div class="col-xxl-2 col-lg-4 col-md-6 mb-3" *ngFor="let stat of stats">
+        <div class="card stat-card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="card-subtitle text-muted mb-1">{{ stat.title }}</h6>
+                <h2 class="card-title mb-1">{{ stat.value }}</h2>
+                <small class="text-success" *ngIf="stat.change?.startsWith('+')">
+                  <i class="fas fa-arrow-up me-1"></i>{{ stat.change }}
+                </small>
+                <small class="text-danger" *ngIf="stat.change?.startsWith('-')">
+                  <i class="fas fa-arrow-down me-1"></i>{{ stat.change }}
+                </small>
+                <small class="text-muted" *ngIf="!stat.change?.startsWith('+') && !stat.change?.startsWith('-')">
+                  {{ stat.change }}
+                </small>
+              </div>
+              <div class="icon-circle" [ngClass]="'bg-' + stat.color">
+                <i [class]="stat.icon"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Current Doctor Profile Card -->
+      <div class="col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white border-0 pb-0">
+            <h5 class="mb-0">My Profile</h5>
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-4">
+              <img [src]="currentDoctor.image" 
+                   [alt]="currentDoctor.name"
+                   class="rounded-circle doctor-avatar">
+              <div class="mt-3">
+                <h4 class="mb-1">{{ currentDoctor.name }}</h4>
+                <p class="text-primary mb-2">
+                  <i class="fas fa-stethoscope me-1"></i>
+                  {{ currentDoctor.specialization }}
+                </p>
+                <span class="badge" [ngClass]="'bg-' + getStatusColor(currentDoctor.status)">
+                  {{ currentDoctor.status }}
+                </span>
+              </div>
+            </div>
+
+            <div class="doctor-info">
+              <div class="info-item mb-3">
+                <label><i class="fas fa-hospital me-2 text-muted"></i>Department</label>
+                <p class="mb-0">{{ currentDoctor.department }}</p>
+              </div>
+              <div class="info-item mb-3">
+                <label><i class="fas fa-graduation-cap me-2 text-muted"></i>Experience</label>
+                <p class="mb-0">{{ currentDoctor.experience }} years ({{ getExperienceLevel(currentDoctor.experience) }})</p>
+              </div>
+              <div class="info-item mb-3">
+                <label><i class="fas fa-star me-2 text-muted"></i>Rating</label>
+                <div class="d-flex align-items-center">
+                  <div class="rating-stars me-2">
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star-half-alt text-warning"></i>
+                  </div>
+                  <span>{{ currentDoctor.rating }}/5.0</span>
+                </div>
+              </div>
+              <div class="info-item mb-3">
+                <label><i class="fas fa-users me-2 text-muted"></i>Total Patients</label>
+                <p class="mb-0">{{ currentDoctor.totalPatients | number }}</p>
+              </div>
+              <div class="info-item mb-3">
+                <label><i class="fas fa-dollar-sign me-2 text-muted"></i>Consultation Fee</label>
+                <p class="mb-0">${{ currentDoctor.consultationFee }}</p>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <h6 class="mb-3">Qualifications</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-light text-dark" *ngFor="let qualification of currentDoctor.qualifications">
+                  {{ qualification }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appointments & Availability -->
+      <div class="col-lg-8">
+        <div class="row">
+          <!-- Today's Appointments -->
+          <div class="col-12 mb-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                  <i class="fas fa-calendar-day text-primary me-2"></i>
+                  Today's Appointments
+                </h5>
+                <span class="badge bg-primary">{{ todaysAppointments.length }}</span>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Type</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let appointment of todaysAppointments">
+                        <td class="fw-semibold">
+                          {{ appointment.appointmentTime }}
+                        </td>
+                        <td>
+                          <div class="fw-medium">{{ appointment.patientName }}</div>
+                          <small class="text-muted">{{ appointment.patientAge }} yrs, {{ appointment.gender }}</small>
+                        </td>
+                        <td>
+                          <span class="badge" [ngClass]="'bg-' + getAppointmentTypeColor(appointment.type)">
+                            {{ appointment.type }}
+                          </span>
+                        </td>
+                        <td>{{ appointment.reason }}</td>
+                        <td>
+                          <span class="badge" 
+                                [ngClass]="{
+                                  'bg-primary': appointment.status === 'Scheduled',
+                                  'bg-success': appointment.status === 'Completed',
+                                  'bg-danger': appointment.status === 'Cancelled',
+                                  'bg-warning': appointment.status === 'In Progress'
+                                }">
+                            {{ appointment.status }}
+                          </span>
+                        </td>
+                        <td>
+                          <button *ngIf="appointment.status === 'Scheduled'" 
+                                  class="btn btn-sm btn-success"
+                                  (click)="startAppointment(appointment)">
+                            <i class="fas fa-play me-1"></i>Start
+                          </button>
+                          <button *ngIf="appointment.status === 'In Progress'" 
+                                  class="btn btn-sm btn-primary"
+                                  (click)="completeAppointment(appointment)">
+                            <i class="fas fa-check me-1"></i>Complete
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Availability Schedule -->
+          <div class="col-12">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0">
+                <h5 class="mb-0">
+                  <i class="fas fa-clock text-primary me-2"></i>
+                  My Weekly Schedule
+                </h5>
+              </div>
+              <div class="card-body">
+                <div class="availability-grid">
+                  <div *ngFor="let day of currentDoctor.availability" class="day-column">
+                    <h6 class="day-header">{{ day.day }}</h6>
+                    <div class="slots-list">
+                      <div *ngFor="let slot of day.slots" 
+                           class="slot-item"
+                           [class.available]="slot.isAvailable"
+                           [class.booked]="!slot.isAvailable">
+                        <div class="slot-time">{{ slot.startTime }} - {{ slot.endTime }}</div>
+                        <div class="slot-type">
+                          <span class="badge" [ngClass]="'bg-' + getAppointmentTypeColor(slot.appointmentType || 'Regular')">
+                            {{ slot.appointmentType }}
+                          </span>
+                        </div>
+                        <div class="slot-status">
+                          <i class="fas" 
+                             [class.fa-check-circle]="slot.isAvailable"
+                             [class.fa-times-circle]="!slot.isAvailable"></i>
+                          {{ slot.isAvailable ? 'Available' : 'Booked' }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Doctors Section -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">
+                <i class="fas fa-user-md text-primary me-2"></i>
+                Hospital Doctors Directory
+              </h5>
+              <div class="d-flex gap-2">
+                <input type="text" 
+                       class="form-control form-control-sm" 
+                       placeholder="Search doctors..."
+                       [(ngModel)]="searchQuery">
+                <select class="form-select form-select-sm" [(ngModel)]="selectedSpecialization">
+                  <option *ngFor="let spec of specializations" [value]="spec">{{ spec }}</option>
+                </select>
+                <select class="form-select form-select-sm" [(ngModel)]="selectedDepartment">
+                  <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-xl-3 col-lg-4 col-md-6 mb-4" *ngFor="let doctor of filteredDoctors">
+                <div class="doctor-card card h-100 border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="doctor-card-header mb-3">
+                      <div class="d-flex align-items-center">
+                        <img [src]="doctor.image" 
+                             [alt]="doctor.name"
+                             class="rounded-circle doctor-thumb">
+                        <div class="ms-3">
+                          <h6 class="mb-1">{{ doctor.name }}</h6>
+                          <p class="text-primary mb-0 small">
+                            <i class="fas fa-stethoscope me-1"></i>
+                            {{ doctor.specialization }}
+                          </p>
+                        </div>
+                      </div>
+                      <span class="badge" [ngClass]="'bg-' + getStatusColor(doctor.status)">
+                        {{ doctor.status }}
+                      </span>
+                    </div>
+
+                    <div class="doctor-info small mb-3">
+                      <div class="mb-2">
+                        <i class="fas fa-hospital me-2 text-muted"></i>
+                        {{ doctor.department }}
+                      </div>
+                      <div class="mb-2">
+                        <i class="fas fa-graduation-cap me-2 text-muted"></i>
+                        {{ doctor.experience }} years experience
+                      </div>
+                      <div class="mb-2">
+                        <i class="fas fa-star me-2 text-muted"></i>
+                        {{ doctor.rating }}/5.0 ({{ doctor.totalPatients }} patients)
+                      </div>
+                      <div class="mb-2">
+                        <i class="fas fa-clock me-2 text-muted"></i>
+                        Next: {{ getNextAvailableSlot(doctor) }}
+                      </div>
+                    </div>
+
+                    <div class="doctor-qualifications mb-3">
+                      <div class="d-flex flex-wrap gap-1">
+                        <span *ngFor="let qual of doctor.qualifications.slice(0, 2)" 
+                              class="badge bg-light text-dark">
+                          {{ qual }}
+                        </span>
+                        <span *ngIf="doctor.qualifications.length > 2" 
+                              class="badge bg-light text-dark">
+                          +{{ doctor.qualifications.length - 2 }} more
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                      <button class="btn btn-sm btn-outline-primary w-100"
+                              (click)="viewDoctorProfile(doctor)">
+                        <i class="fas fa-eye me-1"></i>View Profile
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doctor Profile View -->
+  <div *ngIf="activeTab === 'profile' && selectedDoctor" class="doctor-profile-view">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-0">
+        <div class="d-flex justify-content-between align-items-center">
+          <button class="btn btn-outline-secondary" (click)="backToOverview()">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+          </button>
+          <h5 class="mb-0">Doctor Profile</h5>
+          <div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="text-center mb-4">
+              <img [src]="selectedDoctor.image" 
+                   [alt]="selectedDoctor.name"
+                   class="rounded-circle doctor-profile-avatar mb-3">
+              <h3>{{ selectedDoctor.name }}</h3>
+              <p class="text-primary h5">
+                {{ selectedDoctor.specialization }}
+              </p>
+              <p class="text-muted">{{ selectedDoctor.department }}</p>
+              
+              <div class="mb-3">
+                <span class="badge" [ngClass]="'bg-' + getStatusColor(selectedDoctor.status)">
+                  {{ selectedDoctor.status }}
+                </span>
+                <span class="badge bg-info ms-2">
+                  {{ getExperienceLevel(selectedDoctor.experience) }}
+                </span>
+              </div>
+
+              <div class="contact-info mb-4">
+                <p><i class="fas fa-envelope me-2"></i>{{ selectedDoctor.email }}</p>
+                <p><i class="fas fa-phone me-2"></i>{{ selectedDoctor.phone }}</p>
+                <p><i class="fas fa-dollar-sign me-2"></i>Fee: ${{ selectedDoctor.consultationFee }}</p>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+              <div class="card-body">
+                <h6 class="mb-3">Quick Stats</h6>
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <div class="text-center">
+                      <div class="h4 mb-1">{{ selectedDoctor.experience }}</div>
+                      <small class="text-muted">Years</small>
+                    </div>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <div class="text-center">
+                      <div class="h4 mb-1">{{ selectedDoctor.rating }}/5</div>
+                      <small class="text-muted">Rating</small>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="text-center">
+                      <div class="h4 mb-1">{{ selectedDoctor.totalPatients | number }}</div>
+                      <small class="text-muted">Patients</small>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="text-center">
+                      <div class="h4 mb-1">{{ selectedDoctor.consultationFee }}</div>
+                      <small class="text-muted">Fee</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="row mb-4">
+              <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <h6 class="mb-3">Education & Qualifications</h6>
+                    <div class="row">
+                      <div class="col-md-6 mb-3" *ngFor="let edu of selectedDoctor.education">
+                        <div class="education-item">
+                          <i class="fas fa-graduation-cap text-primary me-2"></i>
+                          {{ edu }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="qualifications mt-3">
+                      <h6 class="mb-2">Certifications</h6>
+                      <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-primary" *ngFor="let qual of selectedDoctor.qualifications">
+                          {{ qual }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <h6 class="mb-3">Availability Schedule</h6>
+                    <div class="availability-grid">
+                      <div *ngFor="let day of selectedDoctor.availability" class="day-column">
+                        <h6 class="day-header">{{ day.day }}</h6>
+                        <div class="slots-list">
+                          <div *ngFor="let slot of day.slots" 
+                               class="slot-item"
+                               [class.available]="slot.isAvailable"
+                               [class.booked]="!slot.isAvailable">
+                            <div class="slot-time">{{ slot.startTime }}

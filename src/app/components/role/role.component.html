@@ -1,0 +1,159 @@
+<div class="role-container animate-fade-in">
+  <div class="header-section">
+    <h2 class="page-title">
+      <i class="fas fa-shield-alt"></i> Access Control Center
+    </h2>
+    <p class="subtitle">Define roles and manage user permissions across the platform.</p>
+  </div>
+
+  <!-- Tab Navbar -->
+  <div class="tabs-header shadow-sm">
+    <button class="tab-btn" [class.active]="activeTab === 'roles'" (click)="switchTab('roles')">
+      <i class="fas fa-tags"></i> Role Definitions
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'users'" (click)="switchTab('users')">
+      <i class="fas fa-users-cog"></i> User Assignments
+    </button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- ROLES TAB -->
+    <div *ngIf="activeTab === 'roles'" class="animate-slide-up">
+      <div class="grid-layout">
+        <!-- Role Editor Card -->
+        <div class="card editor-card shadow-sm">
+          <div class="card-header">
+            <h3>{{ isEditMode ? 'Edit Role' : 'Create New Role' }}</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group mb-3">
+              <label><i class="fas fa-id-badge"></i> Role Name</label>
+              <input type="text" class="form-control premium-input" placeholder="e.g. ROLE_ADMIN"
+                [(ngModel)]="newRole.roleName" />
+            </div>
+            <div class="form-group mb-3">
+              <label><i class="fas fa-align-left"></i> Description</label>
+              <textarea class="form-control premium-input" rows="3"
+                placeholder="Briefly describe the responsibilities..." [(ngModel)]="newRole.description"></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary-gradient w-100 mb-2" (click)="isEditMode ? updateRole() : saveRole()">
+                {{ isEditMode ? 'Update Security Role' : 'Initialize Role' }}
+              </button>
+              <button *ngIf="isEditMode" class="btn btn-glass w-100" (click)="cancelEdit()">Cancel Changes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role List Table -->
+        <div class="card list-card shadow-sm">
+          <div class="card-header">
+            <h3>Registered Roles</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="premium-table">
+              <thead>
+                <tr>
+                  <th>Identity</th>
+                  <th>Role Name</th>
+                  <th>Status</th>
+                  <th class="text-end">Management</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let role of roles">
+                  <td><span class="id-badge">#{{ role.id }}</span></td>
+                  <td>
+                    <div class="role-info">
+                      <span class="role-name">{{ role.roleName }}</span>
+                      <small class="role-desc">{{ role.description }}</small>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="badge-pill" [class.active]="role.active" [class.inactive]="!role.active">
+                      {{ role.active ? 'Active' : 'Disabled' }}
+                    </span>
+                  </td>
+                  <td class="text-end">
+                    <div class="btn-group-sm">
+                      <button class="btn-icon edit" (click)="editRole(role)" title="Edit Details"><i
+                          class="fas fa-edit"></i></button>
+                      <button class="btn-icon toggle" (click)="toggleStatus(role)"
+                        [title]="role.active ? 'Disable' : 'Enable'"><i
+                          [class]="role.active ? 'fas fa-toggle-on' : 'fas fa-toggle-off'"></i></button>
+                      <button class="btn-icon delete" (click)="deleteRole(role.id!)" title="Permanent Delete"><i
+                          class="fas fa-trash-alt"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div *ngIf="activeTab === 'users'" class="animate-slide-up">
+      <div class="user-management-actions mb-4 d-flex justify-content-between align-items-center">
+        <div class="search-bar shadow-sm">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search by username or name..." [(ngModel)]="searchTerm" />
+        </div>
+        <div class="stats-badge">
+          Total Users: <strong>{{ users.length }}</strong>
+        </div>
+      </div>
+
+      <div class="card list-card shadow-sm full-width">
+        <div class="table-responsive">
+          <table class="premium-table hoverable">
+            <thead>
+              <tr>
+                <th>User Identity</th>
+                <th>Full Name / Email</th>
+                <th>Access Level (Role)</th>
+                <th>Login Credentials</th>
+                <th class="text-end">Dynamic Role Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of getFilteredUsers()">
+                <td>
+                  <div class="user-id">
+                    <div class="avatar-small">{{ user.username.charAt(0).toUpperCase() }}</div>
+                    <span class="id-text">#{{ user.id }}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="user-contact">
+                    <span class="user-fullname">{{ user.fullName || 'No Name Provided' }}</span>
+                    <small class="user-email"><i class="far fa-envelope"></i> {{ user.email }}</small>
+                  </div>
+                </td>
+                <td>
+                  <div class="current-roles">
+                    <span *ngFor="let r of user.roles" class="role-chip">{{ r.roleName }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="username-badge">@{{ user.username }}</span>
+                </td>
+                <td class="text-end">
+                  <select class="form-select role-select" (change)="updateUserRole(user, $event)">
+                    <option value="" disabled selected>Reassign Role...</option>
+                    <option *ngFor="let role of roles" [value]="role.id" [selected]="user.roles[0]?.id === role.id">
+                      {{ role.roleName }}
+                    </option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

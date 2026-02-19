@@ -1,0 +1,95 @@
+<div class="appointment-form-container">
+
+  <h2>New Appointment</h2>
+
+  <form (ngSubmit)="submitAppointment()" #appointmentForm="ngForm">
+
+    <!-- PATIENT NAME -->
+    <div class="form-group">
+      <label>Patient Name</label>
+      <input 
+        type="text" 
+        class="form-control"
+        placeholder="Enter patient name"
+        [(ngModel)]="appointment.patient"
+        name="patient"
+        required
+      />
+    </div>
+
+    <!-- DOCTOR -->
+    <div class="form-group">
+      <label>Select Doctor</label>
+      <select 
+        class="form-control"
+        [(ngModel)]="appointment.doctor"
+        name="doctor"
+        required
+      >
+        <option value="">Choose doctor</option>
+        <option *ngFor="let doc of doctors" [value]="doc">
+          {{ doc }}
+        </option>
+      </select>
+    </div>
+
+    <!-- DEPARTMENT -->
+    <div class="form-group">
+      <label>Select Department</label>
+      <select 
+        class="form-control"
+        [(ngModel)]="appointment.department"
+        name="department"
+        required
+      >
+        <option value="">Choose department</option>
+        <option *ngFor="let dept of departments" [value]="dept">
+          {{ dept }}
+        </option>
+      </select>
+    </div>
+
+    <!-- APPOINTMENT DATE -->
+    <div class="form-group">
+      <label>Date</label>
+      <input 
+        type="date" 
+        class="form-control"
+        [(ngModel)]="appointment.date"
+        name="date"
+        required
+      />
+    </div>
+
+    <!-- APPOINTMENT TIME -->
+    <div class="form-group">
+      <label>Time</label>
+      <input 
+        type="time" 
+        class="form-control"
+        [(ngModel)]="appointment.time"
+        name="time"
+        required
+      />
+    </div>
+
+    <!-- PROBLEM -->
+    <div class="form-group">
+      <label>Patient Problem</label>
+      <textarea 
+        class="form-control"
+        rows="4"
+        placeholder="Write the problem..."
+        [(ngModel)]="appointment.problem"
+        name="problem"
+        required
+      ></textarea>
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+    <button class="submit-btn" [disabled]="!appointmentForm.valid">
+      Book Appointment
+    </button>
+
+  </form>
+</div>

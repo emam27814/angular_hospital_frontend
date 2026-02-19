@@ -1,0 +1,136 @@
+<div class="appointment-container">
+
+  <div class="header">
+    <div class="title-group">
+      <h2><i class="fas fa-calendar-check text-primary"></i> My Appointments</h2>
+      <p class="subtitle">Book and manage your doctor consultations</p>
+    </div>
+    <button class="btn-primary" (click)="openAddForm()">
+      <i class="fas fa-plus"></i> New Appointment
+    </button>
+  </div>
+
+  <!-- Upcoming Appointments -->
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-clock text-blue"></i> Upcoming Consultations</h3>
+    </div>
+
+    <div class="table-responsive" *ngIf="getUpcomingAppointments().length > 0">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of getUpcomingAppointments()" class="appointment-row">
+            <td class="date-cell">
+              <i class="far fa-calendar-alt"></i> {{ a.appointmentDateTime | date:'dd MMM yyyy' }}
+            </td>
+            <td class="time-cell">
+              <i class="far fa-clock"></i> {{ a.appointmentDateTime | date:'hh:mm a' }}
+            </td>
+            <td>
+              <div class="doctor-profile">
+                <div class="avatar-small">{{ a.doctor?.fullName?.substring(0,2).toUpperCase() }}</div>
+                <strong>Dr. {{ a.doctor?.fullName }}</strong>
+              </div>
+            </td>
+            <td>{{ a.doctor?.specialization }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="a.status.toLowerCase()">
+                {{ a.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="getUpcomingAppointments().length === 0">
+      <i class="fas fa-calendar-times"></i>
+      <p>No upcoming appointments found.</p>
+    </div>
+  </div>
+
+  <!-- Past Appointments -->
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-history text-muted"></i> Past Consulations</h3>
+    </div>
+
+    <div class="table-responsive" *ngIf="getPastAppointments().length > 0">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of getPastAppointments()">
+            <td>{{ a.appointmentDateTime | date:'dd MMM yyyy' }}</td>
+            <td>{{ a.appointmentDateTime | date:'hh:mm a' }}</td>
+            <td>Dr. {{ a.doctor?.fullName }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="a.status.toLowerCase()">
+                {{ a.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="getPastAppointments().length === 0">
+      <i class="fas fa-folder-open"></i>
+      <p>No past appointments found.</p>
+    </div>
+  </div>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal-overlay" *ngIf="showAddForm">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Request New Appointment</h3>
+        <button class="close-modal" (click)="closeAddForm()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label><i class="fas fa-calendar-day"></i> Select Date & Time</label>
+          <input type="datetime-local" [(ngModel)]="newAppointment.appointmentDateTime" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-user-md"></i> Choose Doctor</label>
+          <select [(ngModel)]="newAppointment.doctorId" class="form-control">
+            <option value="" disabled selected>-- Select a Doctor --</option>
+            <option *ngFor="let d of doctors" [value]="d.id">
+              Dr. {{ d.fullName }} ({{ d.specialization }})
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-comment-medical"></i> Reason for Visit</label>
+          <textarea [(ngModel)]="newAppointment.reason" class="form-control" rows="3"
+            placeholder="Briefly describe your concern..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeAddForm()">Cancel</button>
+        <button class="btn-primary" (click)="bookAppointment()">Send Request</button>
+      </div>
+    </div>
+  </div>
+
+</div>

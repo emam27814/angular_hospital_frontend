@@ -1,0 +1,83 @@
+<div class="appointments-container">
+
+  <!-- Header -->
+  <div class="header">
+    <h2>Manage Appointments</h2>
+    <button (click)="openForm()" class="btn-primary">+ Add Appointment</button>
+  </div>
+
+  <!-- Add Appointment Form Modal -->
+  <div class="modal" *ngIf="isFormOpen">
+    <div class="modal-content">
+      <h3>Add New Appointment</h3>
+
+      <form (ngSubmit)="addAppointment()">
+
+        <label>Patient Name</label>
+        <input type="text" [(ngModel)]="newAppointment.patient" name="patient" required />
+
+        <label>Doctor Name</label>
+        <input type="text" [(ngModel)]="newAppointment.doctor" name="doctor" required />
+
+        <label>Department</label>
+        <select [(ngModel)]="newAppointment.department" name="department">
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Orthopedic</option>
+          <option>General</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" [(ngModel)]="newAppointment.date" name="date" required />
+
+        <label>Time</label>
+        <input type="time" [(ngModel)]="newAppointment.time" name="time" required />
+
+        <label>Status</label>
+        <select [(ngModel)]="newAppointment.status" name="status">
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" (click)="closeForm()" class="btn-secondary">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Appointments Table -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let a of appointments">
+          <td>{{ a.patient }}</td>
+          <td>{{ a.doctor }}</td>
+          <td>{{ a.department }}</td>
+          <td>{{ a.date }}</td>
+          <td>{{ a.time }}</td>
+          <td>
+            <span class="status" [ngClass]="a.status">
+              {{ a.status | titlecase }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

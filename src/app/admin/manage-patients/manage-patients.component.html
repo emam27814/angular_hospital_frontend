@@ -1,0 +1,73 @@
+<div class="patient-container">
+
+  <!-- Header + Add Button -->
+  <div class="header">
+    <h2>Patient Management</h2>
+    <button class="add-btn" (click)="openAddPatient()">+ Add Patient</button>
+  </div>
+
+  <!-- Patient Table -->
+  <div class="table-wrapper">
+    <table class="patient-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient Name</th>
+          <th>Age</th>
+          <th>Phone</th>
+          <th>Condition</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of patients; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.age }}</td>
+          <td>{{ p.phone }}</td>
+          <td>{{ p.condition }}</td>
+          <td>
+            <span class="badge" [ngClass]="p.status">{{ p.status }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ADD PATIENT MODAL -->
+  <div class="modal" *ngIf="isModalOpen">
+    <div class="modal-content">
+      <h3>Add New Patient</h3>
+
+      <form (ngSubmit)="addPatient()">
+        
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="newPatient.name" name="name" required>
+
+        <label>Age</label>
+        <input type="number" [(ngModel)]="newPatient.age" name="age" required>
+
+        <label>Phone</label>
+        <input type="text" [(ngModel)]="newPatient.phone" name="phone" required>
+
+        <label>Condition</label>
+        <input type="text" [(ngModel)]="newPatient.condition" name="condition" required>
+
+        <label>Status</label>
+        <select [(ngModel)]="newPatient.status" name="status" required>
+          <option value="admitted">Admitted</option>
+          <option value="released">Released</option>
+          <option value="critical">Critical</option>
+        </select>
+
+        <div class="actions">
+          <button type="submit" class="save">Save</button>
+          <button type="button" class="cancel" (click)="closeAddPatient()">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>

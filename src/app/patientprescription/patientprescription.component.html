@@ -1,0 +1,74 @@
+<div class="prescription-container">
+
+  <!-- Header -->
+  <div class="header">
+    <h2>{{ prescription.hospitalName }}</h2>
+    <p>Prescription ID: {{ prescription.prescriptionId }}</p>
+  </div>
+
+  <!-- Patient & Doctor Info -->
+  <div class="info-section">
+    <div>
+      <h4>Patient Information</h4>
+      <p><strong>Name:</strong> {{ patient.name }}</p>
+      <p><strong>Age:</strong> {{ patient.age }}</p>
+      <p><strong>Gender:</strong> {{ patient.gender }}</p>
+      <p><strong>Blood Group:</strong> {{ patient.bloodGroup }}</p>
+      <p><strong>Patient ID:</strong> {{ patient.patientId }}</p>
+    </div>
+
+    <div>
+      <h4>Doctor Information</h4>
+      <p><strong>Doctor:</strong> {{ prescription.doctorName }}</p>
+      <p><strong>Department:</strong> {{ prescription.department }}</p>
+      <p><strong>Date:</strong> {{ prescription.date }}</p>
+      <p><strong>Status:</strong>
+        <span class="status">{{ prescription.status }}</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Diagnosis -->
+  <div class="section">
+    <h4><i class="fas fa-stethoscope"></i> Diagnosis</h4>
+    <p>{{ prescription.diagnosis }}</p>
+  </div>
+
+  <!-- Medicine Table -->
+  <div class="section">
+    <h4><i class="fas fa-pills"></i> Prescribed Medicines</h4>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Medicine Name</th>
+          <th>Dosage</th>
+          <th>Frequency</th>
+          <th>Duration</th>
+          <th>Instruction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let med of medicines">
+          <td>{{ med.name }}</td>
+          <td>{{ med.dosage }}</td>
+          <td>{{ med.frequency }}</td>
+          <td>{{ med.duration }}</td>
+          <td>{{ med.instruction }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Advice -->
+  <div class="section">
+    <h4><i class="fas fa-notes-medical"></i> Doctor's Advice</h4>
+    <p>{{ prescription.advice }}</p>
+  </div>
+
+  <!-- Follow-up -->
+  <div class="footer">
+    <p><strong>Follow-up Date:</strong> {{ prescription.followUpDate }}</p>
+  </div>
+
+</div>

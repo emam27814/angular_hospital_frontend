@@ -1,0 +1,29 @@
+<div class="page-container">
+  <h2 class="title">Doctor Availability Schedule</h2>
+
+  <div class="doctor-grid">
+    <div class="doctor-card" *ngFor="let doc of doctors">
+      <img [src]="doc.image" alt="Doctor Image" class="doctor-image">
+
+      <h3>{{ doc.name }}</h3>
+      <p class="specialty">{{ doc.specialty }}</p>
+
+      <table class="availability-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let slot of doc.availability">
+            <td>{{ slot.day }}</td>
+            <td>{{ slot.time }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button class="book-btn">Book Appointment</button>
+    </div>
+  </div>
+</div>

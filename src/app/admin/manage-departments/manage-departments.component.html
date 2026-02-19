@@ -1,0 +1,102 @@
+<div class="department-container">
+  
+  <!-- Page Header -->
+  <div class="header">
+    <h2>Manage Departments</h2>
+    <button class="btn-primary" (click)="openForm()">
+      <i class="fas fa-plus"></i> Add Department
+    </button>
+  </div>
+
+  <!-- Department Form Modal -->
+  <div class="modal" *ngIf="isFormOpen">
+    <div class="modal-content">
+      
+      <h3>{{ isEditMode ? 'Edit Department' : 'Add New Department' }}</h3>
+
+      <form (ngSubmit)="saveDepartment()">
+
+        <div class="form-group">
+          <label>Department Name</label>
+          <input type="text" [(ngModel)]="departmentForm.name" name="name" required placeholder="Ex: Cardiology" />
+        </div>
+
+        <div class="form-group">
+          <label>Head of Department</label>
+          <input type="text" [(ngModel)]="departmentForm.headOfDepartment" name="headOfDepartment" placeholder="Ex: Dr. Smith" />
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="text" [(ngModel)]="departmentForm.contactNumber" name="contactNumber" placeholder="Ex: +123456789" />
+            </div>
+            <div class="form-group">
+                <label>Floor/Location</label>
+                <input type="text" [(ngModel)]="departmentForm.floor" name="floor" placeholder="Ex: 2nd Floor, Block A" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Services Offered</label>
+            <input type="text" [(ngModel)]="departmentForm.servicesOffered" name="servicesOffered" placeholder="Ex: ECG, Echo, Surgery" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="departmentForm.description" name="description" rows="3" placeholder="Brief description of the department..."></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" [(ngModel)]="departmentForm.active" name="active">
+                Active Status
+            </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">{{ isEditMode ? 'Update' : 'Create' }}</button>
+          <button type="button" class="btn-secondary" (click)="closeForm()">Cancel</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Department List Cards -->
+  <div class="departments-grid">
+
+    <div class="dept-card" *ngFor="let d of departments">
+      <div class="dept-header">
+        <div class="dept-icon">
+          <i class="fas fa-hospital-user"></i>
+        </div>
+        <div class="dept-actions">
+            <button class="btn-icon edit" (click)="openForm(d)" title="Edit">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-icon delete" (click)="deleteDepartment(d.id!)" title="Delete">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+        </div>
+      </div>
+
+      <h3>{{ d.name }}</h3>
+      <p class="hod" *ngIf="d.headOfDepartment"><i class="fas fa-user-md"></i> Head: {{ d.headOfDepartment }}</p>
+      <p class="desc">{{ d.description }}</p>
+
+      <div class="dept-details">
+        <span *ngIf="d.floor"><i class="fas fa-map-marker-alt"></i> {{ d.floor }}</span>
+        <span *ngIf="d.contactNumber"><i class="fas fa-phone"></i> {{ d.contactNumber }}</span>
+      </div>
+      
+      <div class="dept-status" [class.inactive]="!d.active">
+          {{ d.active ? 'Active' : 'Inactive' }}
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

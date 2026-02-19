@@ -1,0 +1,118 @@
+<div class="appointment-container">
+
+  <div class="header">
+    <div class="title-group">
+      <h2><i class="fas fa-stethoscope text-secondary"></i> Appointment Management</h2>
+      <p class="subtitle">Review and manage your patient consultation requests</p>
+    </div>
+  </div>
+
+  <!-- Pending Requests -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="status-indicator">
+        <span class="pulse-dot"></span>
+        <h3>Active Requests</h3>
+      </div>
+      <span class="count-badge" *ngIf="getPendingAppointments().length > 0">
+        {{ getPendingAppointments().length }} Pending
+      </span>
+    </div>
+
+    <div class="table-responsive" *ngIf="getPendingAppointments().length > 0">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Patient Details</th>
+            <th>Proposed Schedule</th>
+            <th>Reason</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of getPendingAppointments()" class="request-row">
+            <td>
+              <div class="patient-info">
+                <div class="avatar-patient">{{ a.patient?.name?.substring(0,2).toUpperCase() }}</div>
+                <div class="details">
+                  <strong>{{ a.patient?.name }}</strong>
+                  <span>ID: #PAT-{{ a.patient?.id }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="schedule-info">
+                <div class="date"><i class="far fa-calendar-alt"></i> {{ a.appointmentDateTime | date:'dd MMM yyyy' }}
+                </div>
+                <div class="time"><i class="far fa-clock"></i> {{ a.appointmentDateTime | date:'hh:mm a' }}</div>
+              </div>
+            </td>
+            <td class="reason-cell">
+              <span class="reason-bubble">{{ a.reason || 'Routine Checkup' }}</span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-action accept" (click)="updateStatus(a.id, 'ACCEPTED')" title="Accept Appointment">
+                  <i class="fas fa-check"></i> Accept
+                </button>
+                <button class="btn-action reject" (click)="updateStatus(a.id, 'REJECTED')" title="Reject Appointment">
+                  <i class="fas fa-times"></i> Deny
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="getPendingAppointments().length === 0 && !isLoading">
+      <div class="icon-circle"><i class="fas fa-check-double"></i></div>
+      <p>All caught up! No pending requests.</p>
+    </div>
+
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Refreshing requests...</p>
+    </div>
+  </div>
+
+  <!-- Appointment History -->
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-history text-muted"></i> Consultation History</h3>
+    </div>
+
+    <div class="table-responsive" *ngIf="getHistoryAppointments().length > 0">
+      <table class="modern-table history">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of getHistoryAppointments()">
+            <td>
+              <strong>{{ a.patient?.name }}</strong>
+            </td>
+            <td class="schedule-info">
+              {{ a.appointmentDateTime | date:'dd MMM yyyy, hh:mm a' }}
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="a.status.toLowerCase()">
+                {{ a.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="getHistoryAppointments().length === 0">
+      <i class="fas fa-clipboard-list"></i>
+      <p>No history found.</p>
+    </div>
+  </div>
+
+</div>

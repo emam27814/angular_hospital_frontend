@@ -1,0 +1,44 @@
+<div class="register-container">
+
+
+<h2>User Registration</h2>
+
+
+<form (ngSubmit)="register()">
+
+
+<input type="text" placeholder="Username" [(ngModel)]="user.username" name="username" required>
+
+
+<input type="password" placeholder="Password" [(ngModel)]="user.password" name="password" required>
+
+
+<input type="text" placeholder="Full Name" [(ngModel)]="user.fullName" name="fullName">
+
+
+<input type="email" placeholder="Email" [(ngModel)]="user.email" name="email">
+
+
+<input type="text" placeholder="Phone" [(ngModel)]="user.phone" name="phone">
+
+
+<!-- <select [(ngModel)]="selectedRoleId" name="role" required>
+<option value="" disabled selected>Select Role</option>
+<option *ngFor="let role of roles" [value]="role.id">
+{{ role.roleName }}
+</option>
+</select> -->
+
+<!-- <select [(ngModel)]="selectedRoleId" name="role" required>
+  <option [ngValue]="null" disabled>Select Role</option>
+  <option *ngFor="let role of roles" [ngValue]="role.id">
+    {{ role.roleName }}
+  </option>
+</select> -->
+
+
+<button type="submit">Register</button>
+
+
+</form>
+</div>

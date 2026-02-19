@@ -1,0 +1,205 @@
+<div class="doctor-management-wrapper animate-fade-in">
+  <div class="glass-header">
+    <div class="header-content">
+      <div class="title-group">
+        <h1 class="page-title"><i class="fas fa-user-md-medical"></i> Doctors Registry</h1>
+        <p class="subtitle text-muted">Manage your medical staff credentials and availability</p>
+      </div>
+      <button class="btn-premium-gradient" (click)="openForm()">
+        <i class="fas fa-plus"></i> Initialize Account
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="card main-card shadow-lg border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="premium-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Medical Professional</th>
+              <th>Specialization</th>
+              <th>Department</th>
+              <th>Availability</th>
+              <th class="text-end">Management</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let doctor of doctors; let i = index" class="hover-row">
+              <td><span class="id-tag">#{{ i + 1 }}</span></td>
+              <td>
+                <div class="doctor-profile-cell">
+                  <div class="avatar-box">
+                    <span>{{ doctor.fullName.charAt(0) }}</span>
+                  </div>
+                  <div class="profile-text">
+                    <span class="doctor-name">{{ doctor.fullName }}</span>
+                    <small class="doctor-meta"><i class="fas fa-graduation-cap"></i> {{ doctor.qualification }}</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="spec-badge">{{ doctor.specialization }}</span></td>
+              <td>{{ doctor.department?.name || 'Unassigned' }}</td>
+              <td>
+                <span class="status-indicator" [class.available]="doctor.availabilityStatus === 'AVAILABLE'"
+                  [class.busy]="doctor.availabilityStatus === 'BUSY'"
+                  [class.on-leave]="doctor.availabilityStatus === 'ON_LEAVE'">
+                  <i class="dot"></i> {{ doctor.availabilityStatus }}
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="action-orbit">
+                  <button class="btn-action edit" (click)="openForm(doctor)" title="Refine Profile">
+                    <i class="fas fa-user-edit"></i>
+                  </button>
+                  <button class="btn-action delete" (click)="deleteDoctor(doctor.id!)" title="Deactivate">
+                    <i class="fas fa-user-slash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="doctors.length === 0" class="empty-state">
+          <i class="fas fa-folder-open mb-3"></i>
+          <p>No doctor records found in the registry.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Redesigned Modal -->
+  <div class="premium-modal-overlay" *ngIf="isFormOpen">
+    <div class="premium-modal shadow-2xl animate-slide-up">
+      <div class="modal-header-gradient">
+        <div class="header-info">
+          <h3><i class="fas fa-hospital-user"></i> {{ isEditMode ? 'Refine Staff Profile' : 'Initialize Staff Account'
+            }}</h3>
+          <p>{{ isEditMode ? 'Modify existing credentials' : 'Enter new medical staff details' }}</p>
+        </div>
+        <button class="btn-close-glass" (click)="closeForm()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="modal-scroll-area">
+        <form (ngSubmit)="saveDoctor()" #doctorFormRef="ngForm">
+
+          <!-- SECTION 1: Personal Credentials -->
+          <div class="form-section">
+            <h4 class="section-title"><i class="fas fa-user-graduate"></i> Personal & Professional Identity</h4>
+            <div class="premium-grid">
+              <div class="form-group floating-label">
+                <label><i class="fas fa-id-card"></i> Full Name</label>
+                <input type="text" [(ngModel)]="doctorForm.fullName" name="fullName" required
+                  placeholder="Dr. Johnathan Smith">
+              </div>
+              <div class="form-group floating-label">
+                <label><i class="fas fa-microscope"></i> Primary Specialization</label>
+                <input type="text" [(ngModel)]="doctorForm.specialization" name="specialization" required
+                  placeholder="Search or Type...">
+              </div>
+            </div>
+
+            <div class="premium-grid">
+              <div class="form-group">
+                <label><i class="fas fa-envelope-open-text"></i> Email Address</label>
+                <input type="email" [(ngModel)]="doctorForm.email" name="email" required
+                  placeholder="staff@hospital.com">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-phone-alt"></i> Secure Line (Phone)</label>
+                <input type="text" [(ngModel)]="doctorForm.phone" name="phone" placeholder="+00 000 000 000">
+              </div>
+            </div>
+
+            <div class="form-group highlight-box">
+              <label><i class="fas fa-user-shield"></i> System Username</label>
+              <div class="input-with-icon">
+                <input type="text" [(ngModel)]="doctorForm.userName" name="userName" required
+                  placeholder="unique_identifier">
+                <small class="helper-text">This will be used for staff portal access.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: Qualifications & Fees -->
+          <div class="form-section alt-bg">
+            <h4 class="section-title"><i class="fas fa-file-medical-alt"></i> Qualifications & Licensing</h4>
+            <div class="premium-grid">
+              <div class="form-group">
+                <label><i class="fas fa-certificate"></i> Registration Number</label>
+                <input type="text" [(ngModel)]="doctorForm.registrationNumber" name="registrationNumber"
+                  placeholder="REG-####">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-shield-virus"></i> Medical License</label>
+                <input type="text" [(ngModel)]="doctorForm.licenseNumber" name="licenseNumber" required
+                  placeholder="LIC-####">
+              </div>
+            </div>
+
+            <div class="premium-grid">
+              <div class="form-group">
+                <label><i class="fas fa-graduation-cap"></i> Academic Qualifications</label>
+                <input type="text" [(ngModel)]="doctorForm.qualification" name="qualification"
+                  placeholder="MBBS, MD, FRCS">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-hourglass-half"></i> Experience (Years)</label>
+                <input type="number" [(ngModel)]="doctorForm.experienceYears" name="experienceYears" placeholder="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-hand-holding-usd"></i> Consultation Fee ($)</label>
+              <input type="number" [(ngModel)]="doctorForm.consultationFee" name="consultationFee" placeholder="0.00">
+            </div>
+          </div>
+
+          <!-- SECTION 3: Operations & Status -->
+          <div class="form-section">
+            <h4 class="section-title"><i class="fas fa-clock"></i> Operational Status</h4>
+            <div class="premium-grid">
+              <div class="form-group">
+                <label><i class="fas fa-building"></i> Medical Department</label>
+                <select [(ngModel)]="doctorForm.department" name="department" [compareWith]="compareDepartments">
+                  <option [ngValue]="{name: ''}" disabled>Assign Department...</option>
+                  <option *ngFor="let dept of departments" [ngValue]="dept">{{ dept.name }}</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-history"></i> Current Status</label>
+                <select [(ngModel)]="doctorForm.availabilityStatus" name="availabilityStatus">
+                  <option value="AVAILABLE">✅ Operational (Available)</option>
+                  <option value="BUSY">⏳ Engaged (Busy)</option>
+                  <option value="ON_LEAVE">🏖️ Unavailable (On Leave)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-user-clock"></i> Active Shift Timing</label>
+              <input type="text" [(ngModel)]="doctorForm.shiftTiming" name="shiftTiming"
+                placeholder="e.g. 08:00 AM - 14:00 PM">
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-info-circle"></i> Professional Biography</label>
+              <textarea [(ngModel)]="doctorForm.bio" name="bio" rows="3"
+                placeholder="Brief professional overview..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn-cancel-glass" (click)="closeForm()">Return to Registry</button>
+            <button type="submit" class="btn-save-premium">
+              {{ isEditMode ? 'Commit Changes' : 'Finalize Initialization' }}
+              <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

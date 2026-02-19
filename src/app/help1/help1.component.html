@@ -1,0 +1,44 @@
+<div class="help-container">
+
+  <h2 class="page-title">
+    <i class="fas fa-life-ring"></i> Help & Support
+  </h2>
+
+  <!-- Password & System Messages -->
+  <section class="help-section">
+    <h3><i class="fas fa-shield-alt"></i> Security & System Alerts</h3>
+
+    <div class="help-card" *ngFor="let msg of helpMessages">
+      <div class="left">
+        <span class="category">{{ msg.category }}</span>
+        <h4>{{ msg.title }}</h4>
+        <p>{{ msg.description }}</p>
+        <small>{{ msg.time }}</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="help-section">
+    <h3><i class="fas fa-question-circle"></i> Admin Help Topics</h3>
+
+    <div class="faq-card" *ngFor="let faq of faqList">
+      <h4>{{ faq.title }}</h4>
+      <p>{{ faq.description }}</p>
+    </div>
+  </section>
+
+  <!-- Contact Support -->
+  <section class="help-section contact">
+    <h3><i class="fas fa-headset"></i> Contact Support</h3>
+
+    <p>If you face critical issues, contact system support:</p>
+
+    <ul>
+      <li><i class="fas fa-envelope"></i> support@hospital-system.com</li>
+      <li><i class="fas fa-phone"></i> +880 1234 567890</li>
+      <li><i class="fas fa-clock"></i> 24/7 Support Available</li>
+    </ul>
+  </section>
+
+</div>
